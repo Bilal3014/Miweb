@@ -1,25 +1,1191 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Mi Primera Web</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BH Fast Food | Reparto a Domicilio Nocturno - El Ejido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0d0d0d',
+              card: '#161616',
+              red: '#e50914',
+              redBright: '#ff1e1e',
+              gold: '#ffb703',
+              yellow: '#facc15',
+            }
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.03em;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 25%, rgba(229, 9, 20, 0.24) 0%, rgba(13, 13, 13, 0) 65%);
+    }
+    .neon-border {
+      box-shadow: 0 0 18px rgba(229, 9, 20, 0.25);
+    }
+    .gold-glow {
+      text-shadow: 0 0 14px rgba(255, 183, 3, 0.45);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: #e50914;
+      box-shadow: 0 10px 25px -5px rgba(229, 9, 20, 0.28);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2e2e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e50914;
+    }
+  </style>
 </head>
-<body>
-<!-- Menú de navegación -->
-<nav>
-  <ul>
-    <li><a href="#">Inicio</a></li>
-    <li><a href="#">Sobre mí</a></li>
-    <li><a href="#">Contacto</a></li>
-  </ul>
-</nav>
+<body class="bg-brand-dark text-gray-100 antialiased selection:bg-brand-red selection:text-white">
 
-  <h1>¡Hola Mundo!</h1>
-  <p>Esta es mi primera web creada desde mi portátil.</p>
-  <a href="https://www.google.com" target="_blank">
-  <button>Ir a Google</button>
-</a>
+  <!-- Barra de aviso superior -->
+  <div class="bg-brand-red text-white text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="flex items-center gap-1.5">🛵 SOLO REPARTO A DOMICILIO</span>
+      <span class="hidden sm:inline opacity-60">|</span>
+      <span class="flex items-center gap-1.5">🌙 23:00 a 02:00</span>
+      <span class="hidden sm:inline opacity-60">|</span>
+      <span class="flex items-center gap-1.5">📍 El Ejido (Almería)</span>
+      <span class="hidden md:inline opacity-60">|</span>
+      <span class="flex items-center gap-1.5 text-yellow-200">⚡ Entrega: 30 - 60 min · Envío 1,00 €</span>
+    </div>
+  </div>
 
+  <!-- Cabecera fija -->
+  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logo BH Fast Food -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="relative flex flex-col items-center leading-none">
+          <svg class="w-6 h-5 text-brand-gold -mb-1 drop-shadow-[0_0_6px_rgba(255,183,3,0.7)] group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+          </svg>
+          <span class="font-display text-2xl sm:text-3xl text-white tracking-wider italic">BH</span>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-xl sm:text-2xl text-brand-redBright italic tracking-wide">FAST FOOD</span>
+          <span class="text-[10px] sm:text-xs text-brand-gold font-semibold uppercase tracking-widest">El Ejido</span>
+        </div>
+      </a>
+
+      <!-- Enlaces y Botón Carrito -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#carta" class="hidden sm:inline-block text-sm font-semibold text-gray-300 hover:text-brand-gold transition-colors">
+          Ver Carta
+        </a>
+        <a href="#info" class="hidden sm:inline-block text-sm font-semibold text-gray-300 hover:text-brand-gold transition-colors">
+          Horarios y Envío
+        </a>
+        <button id="header-cart-btn" class="relative bg-brand-card hover:bg-neutral-800 border border-brand-red/60 text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 transition-all active:scale-95">
+          <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="header-cart-count" class="bg-brand-red text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          <span id="header-cart-total" class="hidden sm:inline text-sm font-bold text-brand-gold">0,00 €</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden hero-glow pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-brand-card border border-brand-gold/40 rounded-full px-4 py-1.5 mb-6 neon-border">
+        <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-bold text-brand-gold uppercase tracking-wider">Abierto todas las noches de 23:00 a 02:00</span>
+      </div>
+
+      <!-- Logo Hero Grande -->
+      <div class="flex flex-col items-center justify-center mb-4">
+        <svg class="w-14 h-12 sm:w-20 sm:h-16 text-brand-gold mb-1 drop-shadow-[0_0_18px_rgba(255,183,3,0.6)]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+        </svg>
+        <h1 class="font-display text-6xl sm:text-8xl md:text-9xl italic leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+          BH
+        </h1>
+        <p class="font-display text-4xl sm:text-6xl md:text-7xl italic leading-none text-brand-redBright -mt-2 sm:-mt-3 drop-shadow-[0_4px_18px_rgba(229,9,20,0.6)]">
+          FAST FOOD
+        </p>
+      </div>
+
+      <p class="text-xl sm:text-2xl md:text-3xl font-bold italic text-brand-gold gold-glow mb-6">
+        “Sabor que te hace volver”
+      </p>
+
+      <p class="max-w-2xl mx-auto text-gray-300 text-sm sm:text-base mb-8">
+        Hamburguesas, pizzas recién hechas, muslitos especiados, platos al horno, hot dogs, pasticcio y salchichas.
+        Personaliza tus ingredientes, añade patatas caseras o congeladas, bebida y tus salsas favoritas en <strong class="text-white">El Ejido (Almería)</strong>.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <a href="#carta" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider px-8 py-4 rounded-xl shadow-[0_0_25px_rgba(229,9,20,0.5)] transition-all hover:scale-105 active:scale-95">
+          ¡HAZ TU PEDIDO!
+        </a>
+        <div class="flex items-center gap-2 text-sm text-gray-300 bg-brand-card border border-white/10 px-5 py-3.5 rounded-xl">
+          <span>🛵 Envío fijo: <strong class="text-brand-gold">1,00 €</strong></span>
+          <span class="text-gray-600">|</span>
+          <span>⏱️ <strong class="text-white">30 - 60 min</strong></span>
+        </div>
+      </div>
+
+      <!-- Tarjetas rápidas de información -->
+      <div id="info" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="bg-brand-card/90 border border-white/10 rounded-2xl p-4 flex flex-col items-center">
+          <span class="text-2xl mb-1">🛵</span>
+          <span class="text-xs text-gray-400 uppercase font-bold">Servicio</span>
+          <span class="text-sm font-bold text-white text-center">Solo a domicilio</span>
+        </div>
+        <div class="bg-brand-card/90 border border-white/10 rounded-2xl p-4 flex flex-col items-center">
+          <span class="text-2xl mb-1">🌙</span>
+          <span class="text-xs text-gray-400 uppercase font-bold">Horario</span>
+          <span class="text-sm font-bold text-brand-gold">23:00 a 02:00</span>
+        </div>
+        <div class="bg-brand-card/90 border border-white/10 rounded-2xl p-4 flex flex-col items-center">
+          <span class="text-2xl mb-1">⏱️</span>
+          <span class="text-xs text-gray-400 uppercase font-bold">Entrega estimada</span>
+          <span class="text-sm font-bold text-white">30 - 60 min</span>
+        </div>
+        <div class="bg-brand-card/90 border border-white/10 rounded-2xl p-4 flex flex-col items-center">
+          <span class="text-2xl mb-1">💶</span>
+          <span class="text-xs text-gray-400 uppercase font-bold">Coste de envío</span>
+          <span class="text-sm font-bold text-brand-gold">1,00 €</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Carta Interactiva Organizada en 3 Apartados -->
+  <main id="carta" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="text-center mb-8">
+      <h2 class="font-display text-3xl sm:text-5xl text-white uppercase tracking-wide">
+        NUESTRA <span class="text-brand-redBright">CARTA</span>
+      </h2>
+      <p class="text-gray-400 mt-2 text-sm sm:text-base">
+        Pulsa en cualquier plato principal para personalizar sus ingredientes, patatas, bebida y salsas.
+      </p>
+    </div>
+
+    <!-- Navegación por los 3 Apartados Principales -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+      <button onclick="switchSection('platos')" id="tab-platos" class="px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all border bg-brand-red border-brand-red text-white shadow-[0_0_18px_rgba(229,9,20,0.45)] flex items-center gap-2">
+        <span>🍔</span> Platos Principales
+      </button>
+      <button onclick="switchSection('bebidas')" id="tab-bebidas" class="px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all border bg-brand-card border-white/10 text-gray-300 hover:border-brand-gold/60 hover:text-white flex items-center gap-2">
+        <span>🥤</span> Bebidas
+      </button>
+      <button onclick="switchSection('salsas')" id="tab-salsas" class="px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all border bg-brand-card border-white/10 text-gray-300 hover:border-brand-gold/60 hover:text-white flex items-center gap-2">
+        <span>🥣</span> Salsas
+      </button>
+    </div>
+
+    <!-- 1. Apartado: PLATOS PRINCIPALES -->
+    <section id="section-platos" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+        <span class="text-2xl">🔥</span>
+        <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">PLATOS <span class="text-brand-gold">PRINCIPALES</span></h3>
+      </div>
+      <div id="platos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <!-- 2. Apartado: BEBIDAS -->
+    <section id="section-bebidas" class="hidden space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🥤</span>
+          <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">NUESTRAS <span class="text-brand-gold">BEBIDAS</span></h3>
+        </div>
+        <span class="text-xs sm:text-sm text-brand-gold font-semibold">Bien frías · 33cl</span>
+      </div>
+      <p class="text-sm text-gray-400">Puedes pedirlas sueltas (1,00 €) o añadirlas como combo por solo <strong class="text-brand-gold">+0,50 €</strong> al personalizar cualquier plato principal.</p>
+      <div id="bebidas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <!-- 3. Apartado: SALSAS -->
+    <section id="section-salsas" class="hidden space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🥣</span>
+          <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">NUESTRAS <span class="text-brand-gold">SALSAS</span></h3>
+        </div>
+        <span class="text-xs sm:text-sm text-brand-gold font-semibold">¡Elige tu favorita!</span>
+      </div>
+      <p class="text-sm text-gray-400">Todas las salsas están disponibles para añadir gratis al personalizar tu plato o para pedirlas aparte.</p>
+      <div id="salsas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Personalización de Plato Principal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-brand-red/50 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Cabecera del Modal -->
+      <div class="p-4 sm:p-5 bg-brand-dark border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="modal-icon" class="text-3xl bg-brand-card border border-white/10 w-12 h-12 rounded-xl flex items-center justify-center">🍔</span>
+          <div>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl text-white tracking-wide leading-none">Personalizar</h3>
+            <p id="modal-subtitle" class="text-xs text-gray-400 mt-1">Elige tus ingredientes y extras</p>
+          </div>
+        </div>
+        <button onclick="closeCustomizeModal()" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo desplazable del Modal -->
+      <div id="modal-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Pie fijo del Modal con Precio y Botón Añadir -->
+      <div class="p-4 sm:p-5 bg-brand-dark border-t border-white/10 flex items-center justify-between gap-4">
+        <div>
+          <span class="block text-[11px] uppercase font-bold text-gray-400">Precio total</span>
+          <span id="modal-total-price" class="text-2xl font-extrabold text-brand-gold">0,00 €</span>
+        </div>
+        <button onclick="confirmModalAddToCart()" class="flex-1 sm:flex-none bg-brand-red hover:bg-brand-redBright text-white font-display text-lg sm:text-xl tracking-wider px-6 sm:px-8 py-3 rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.45)] transition-all active:scale-95">
+          AÑADIR AL PEDIDO
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante de Carrito -->
+  <button id="floating-cart-btn" class="fixed bottom-5 right-5 z-40 bg-brand-red hover:bg-brand-redBright text-white px-5 py-3.5 rounded-full shadow-[0_8px_30px_rgba(229,9,20,0.6)] flex items-center gap-3 transition-all hover:scale-105 active:scale-95 border-2 border-brand-gold/70">
+    <div class="relative">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span id="floating-cart-count" class="absolute -top-2 -right-2 bg-brand-gold text-black text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+    </div>
+    <div class="text-left leading-tight">
+      <span class="block text-[10px] uppercase font-bold text-yellow-200">Tu pedido</span>
+      <span id="floating-cart-total" class="text-sm font-extrabold">0,00 €</span>
+    </div>
+  </button>
+
+  <!-- Overlay del Carrito -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+  <!-- Panel lateral del Carrito -->
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-card border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabecera del carrito -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between bg-brand-dark">
+      <div>
+        <h3 class="font-display text-2xl text-white tracking-wide">TU <span class="text-brand-gold">PEDIDO</span></h3>
+        <p class="text-xs text-gray-400">Solo reparto a domicilio · El Ejido (30-60 min)</p>
+      </div>
+      <button id="close-cart-btn" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenido desplazable del carrito -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- Lista de productos -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="cart-empty-state" class="text-center py-10">
+        <span class="text-5xl block mb-3">🍔</span>
+        <p class="font-bold text-gray-200">Tu carrito está vacío</p>
+        <p class="text-sm text-gray-400 mt-1">Añade algo delicioso de nuestra carta.</p>
+      </div>
+
+      <!-- Formulario de datos de entrega -->
+      <form id="checkout-form" class="hidden space-y-4 pt-4 border-t border-white/10">
+        <h4 class="font-bold text-brand-gold text-sm uppercase tracking-wider flex items-center gap-2">
+          <span>📍</span> Datos de entrega (El Ejido)
+        </h4>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre completo *</label>
+          <input type="text" id="cust-name" required placeholder="Ej. Carlos García" class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Dirección completa en El Ejido *</label>
+          <input type="text" id="cust-address" required placeholder="Calle, número, piso, portal..." class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Teléfono de contacto *</label>
+          <input type="tel" id="cust-phone" required placeholder="Ej. 600 123 456" class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Notas para el repartidor</label>
+          <textarea id="cust-notes" rows="2" placeholder="Sin timbre, dejar en puerta, etc." class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2 text-sm text-white outline-none transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-2">Método de pago *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="payment" value="Efectivo" checked class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-white/15 bg-brand-dark text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                💵 Efectivo
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="payment" value="Bizum" class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-white/15 bg-brand-dark text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                📱 Bizum
+              </div>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Pie del carrito con totales y botón -->
+    <div id="cart-footer" class="hidden p-5 border-t border-white/10 bg-brand-dark space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-gray-300">
+          <span>Subtotal productos</span>
+          <span id="summary-subtotal">0,00 €</span>
+        </div>
+        <div class="flex justify-between text-gray-300">
+          <span>Envío a domicilio</span>
+          <span class="text-brand-gold font-semibold">1,00 €</span>
+        </div>
+        <div class="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-white/10">
+          <span>Total a pagar</span>
+          <span id="summary-total" class="text-brand-gold">1,00 €</span>
+        </div>
+      </div>
+
+      <button type="submit" form="checkout-form" class="w-full bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider py-3.5 rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.45)] transition-all active:scale-95">
+        CONFIRMAR PEDIDO
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal de Confirmación de Pedido -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border-2 border-brand-gold/60 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-4xl">
+        ✅
+      </div>
+      <h3 class="font-display text-3xl text-white tracking-wide">¡PEDIDO <span class="text-brand-gold">CONFIRMADO!</span></h3>
+      <p class="text-sm text-gray-300">
+        Gracias por pedir en <strong class="text-white">BH Fast Food</strong>. Ya estamos preparando tu comida recién hecha.
+      </p>
+
+      <div id="confirm-summary" class="text-left bg-brand-dark border border-white/10 rounded-xl p-4 text-xs sm:text-sm space-y-2 max-h-60 overflow-y-auto">
+        <!-- Generado por JS -->
+      </div>
+
+      <div class="bg-brand-red/15 border border-brand-red/40 rounded-xl p-3 text-sm font-semibold text-yellow-200">
+        ⏱️ Tiempo estimado de entrega: 30 - 60 minutos
+      </div>
+
+      <button id="close-confirm-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-extrabold py-3 rounded-xl transition-colors">
+        Volver a la carta
+      </button>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-brand-card border border-brand-gold text-white px-5 py-2.5 rounded-full shadow-2xl text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <span>✅</span>
+    <span id="toast-text">Añadido al carrito</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-white/10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+            <span class="font-display text-2xl text-white italic">BH</span>
+            <span class="font-display text-2xl text-brand-redBright italic">FAST FOOD</span>
+          </div>
+          <p class="text-sm text-brand-gold font-semibold italic">“Sabor que te hace volver”</p>
+        </div>
+
+        <div class="text-sm text-gray-400 space-y-1">
+          <p>📍 <strong class="text-gray-200">El Ejido (Almería)</strong></p>
+          <p>🌙 Horario nocturno: <strong class="text-gray-200">Todos los días de 23:00 a 02:00</strong></p>
+          <p>🛵 <strong class="text-brand-redBright">SOLO REPARTO A DOMICILIO</strong> · Entrega: 30 - 60 min · Envío: 1,00 €</p>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-500">
+        © 2027 BH Fast Food. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lógica JavaScript -->
+  <script>
+    const DELIVERY_FEE = 1.00;
+
+    const DRINKS = [
+      'Fanta Naranja',
+      'Fanta Limón',
+      'Coca-Cola Normal',
+      'Coca-Cola Zero',
+      'Pepsi',
+      'Nestea',
+      'Nestea de Maracuyá',
+      'Aquarius'
+    ];
+
+    const SAUCES = [
+      'Mayonesa',
+      'Ketchup',
+      'Salsa Ranchera',
+      'Mostaza',
+      'Salsa Algerina'
+    ];
+
+    const MAIN_DISHES = [
+      {
+        id: 'hamburguesa',
+        name: 'Hamburguesa',
+        icon: '🍔',
+        badge: 'Top Ventas',
+        priceLabel: '4,00 €',
+        basePrice: 4.00,
+        description: 'Base de carne picada o pollo con queso cheddar, lechuga, cebolla caramelizada, tomate, ketchup y mayonesa.',
+        variants: [
+          { label: 'Carne picada', price: 4.00 },
+          { label: 'Pollo', price: 4.00 }
+        ],
+        ingredients: [
+          'Queso cheddar',
+          'Lechuga',
+          'Cebolla caramelizada',
+          'Tomate',
+          'Ketchup',
+          'Mayonesa'
+        ],
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: false
+      },
+      {
+        id: 'pizza',
+        name: 'Pizzas',
+        icon: '🍕',
+        badge: 'Recién Hecha',
+        priceLabel: 'Desde 5,00 €',
+        basePrice: 5.00,
+        description: 'Elige entre Atún, Carne picada, Kebab o Mixta (Kebab y Carne picada). Con tomate, queso, pimiento, champiñones, aceitunas y cebolla caramelizada.',
+        variants: [
+          { label: 'Pizza de Atún', price: 5.00 },
+          { label: 'Pizza de Carne picada', price: 5.00 },
+          { label: 'Pizza de Kebab', price: 6.00 },
+          { label: 'Mixta (Kebab + Carne picada)', price: 6.00 }
+        ],
+        ingredients: [
+          'Tomate',
+          'Queso',
+          'Atún',
+          'Pimiento',
+          'Champiñones',
+          'Aceitunas',
+          'Cebolla caramelizada'
+        ],
+        oliveChoice: true,
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: false
+      },
+      {
+        id: 'muslitos',
+        name: 'Muslitos de Pollo',
+        icon: '🍗',
+        badge: 'Especiados',
+        priceLabel: '1,00 € / ud',
+        basePrice: 1.00,
+        description: 'Muslitos de pollo especiados y preparados especialmente por nosotros. Elige las unidades y añade patatas si lo deseas.',
+        variants: null,
+        ingredients: [],
+        hasFries: true,
+        allowPlateFries: true,
+        hasQty: true
+      },
+      {
+        id: 'bowl',
+        name: 'Plato al Horno (Bowl)',
+        icon: '🥘',
+        badge: '3 Tamaños',
+        priceLabel: 'Desde 5,00 €',
+        basePrice: 5.00,
+        description: 'Elige tu tamaño (Pequeño 5€, Mediano 6€, Grande 7€) y combina los ingredientes que prefieras dentro de tu bowl.',
+        variants: [
+          { label: 'Pequeño', price: 5.00 },
+          { label: 'Mediano', price: 6.00 },
+          { label: 'Grande', price: 7.00 }
+        ],
+        ingredients: [
+          'Kebab',
+          'Queso',
+          'Patatas',
+          'Huevo',
+          'Tomate',
+          'Lechuga'
+        ],
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: false
+      },
+      {
+        id: 'hotdog',
+        name: 'Hot Dog',
+        icon: '🌭',
+        badge: 'Clásico',
+        priceLabel: '3,50 €',
+        basePrice: 3.50,
+        description: 'Pan tierno, salchicha sabrosa y cebolla caramelizada por encima.',
+        variants: null,
+        ingredients: [
+          'Pan',
+          'Salchicha',
+          'Cebolla caramelizada'
+        ],
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: false
+      },
+      {
+        id: 'pasticcio',
+        name: 'Pasticcio',
+        icon: '🧀',
+        badge: 'Especialidad',
+        priceLabel: '6,50 €',
+        basePrice: 6.50,
+        description: 'Delicioso pasticcio gratinado al horno, cremoso y lleno de sabor.',
+        variants: null,
+        ingredients: [],
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: false
+      },
+      {
+        id: 'salchichas',
+        name: 'Salchichas',
+        icon: '🥢',
+        priceLabel: '0,75 € / ud',
+        basePrice: 0.75,
+        description: 'Salchichas a la plancha por unidad. Añade patatas congeladas o caseras y tus salsas.',
+        variants: null,
+        ingredients: [],
+        hasFries: true,
+        allowPlateFries: false,
+        hasQty: true
+      }
+    ];
+
+    let cart = [];
+    let currentDish = null;
+    let modalQty = 1;
+
+    const formatPrice = (num) => num.toFixed(2).replace('.', ',') + ' €';
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    // Cambiar entre los 3 apartados principales
+    window.switchSection = function(section) {
+      const sections = ['platos', 'bebidas', 'salsas'];
+      sections.forEach(s => {
+        document.getElementById(`section-${s}`).classList.toggle('hidden', s !== section);
+        const btn = document.getElementById(`tab-${s}`);
+        if (s === section) {
+          btn.className = 'px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all border bg-brand-red border-brand-red text-white shadow-[0_0_18px_rgba(229,9,20,0.45)] flex items-center gap-2';
+        } else {
+          btn.className = 'px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all border bg-brand-card border-white/10 text-gray-300 hover:border-brand-gold/60 hover:text-white flex items-center gap-2';
+        }
+      });
+    };
+
+    // Renderizar Platos Principales
+    function renderPlatos() {
+      const grid = document.getElementById('platos-grid');
+      grid.innerHTML = MAIN_DISHES.map(dish => {
+        const badgeHTML = dish.badge
+          ? `<span class="absolute top-3 right-3 bg-brand-gold text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${dish.badge}</span>`
+          : '';
+        return `
+          <div onclick="openCustomizeModal('${dish.id}')" class="relative cursor-pointer bg-brand-card border border-white/10 rounded-2xl p-5 flex flex-col justify-between card-hover">
+            ${badgeHTML}
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-3xl bg-brand-dark border border-white/10 w-12 h-12 rounded-xl flex items-center justify-center">${dish.icon}</span>
+                <h4 class="text-lg font-extrabold text-white pr-16 leading-tight">${dish.name}</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">${dish.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-white/10">
+              <span class="text-xl font-extrabold text-brand-gold">${dish.priceLabel}</span>
+              <span class="bg-brand-red hover:bg-brand-redBright text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition-colors">
+                Personalizar +
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Renderizar Bebidas
+    function renderBebidas() {
+      const grid = document.getElementById('bebidas-grid');
+      grid.innerHTML = DRINKS.map(drink => `
+        <div class="bg-brand-card border border-white/10 rounded-2xl p-4 flex flex-col justify-between card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl bg-brand-dark border border-white/10 w-10 h-10 rounded-xl flex items-center justify-center">🥤</span>
+            <h4 class="text-sm font-bold text-white leading-tight">${drink}</h4>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="text-base font-extrabold text-brand-gold">1,00 €</span>
+            <button onclick="addStandaloneDrink('${drink}')" class="bg-brand-red hover:bg-brand-redBright text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all active:scale-95">
+              + Añadir
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Renderizar Salsas
+    function renderSalsas() {
+      const grid = document.getElementById('salsas-grid');
+      grid.innerHTML = SAUCES.map(sauce => `
+        <div class="bg-brand-card border border-white/10 rounded-2xl p-4 flex flex-col justify-between card-hover text-center">
+          <div>
+            <span class="text-3xl block mb-2">🥣</span>
+            <h4 class="text-sm font-bold text-white">${sauce}</h4>
+            <span class="text-[11px] text-green-400 font-semibold block mt-1">Gratis con tu plato</span>
+          </div>
+          <button onclick="addStandaloneSauce('${sauce}')" class="mt-4 w-full bg-white/10 hover:bg-brand-red text-white text-xs font-bold py-2 rounded-lg transition-all active:scale-95">
+            + Añadir aparte
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.addStandaloneDrink = function(drink) {
+      addToCartItem({
+        name: drink,
+        icon: '🥤',
+        details: 'Bebida suelta (33cl)',
+        unitPrice: 1.00
+      });
+    };
+
+    window.addStandaloneSauce = function(sauce) {
+      addToCartItem({
+        name: `Salsa: ${sauce}`,
+        icon: '🥣',
+        details: 'Tarrina extra',
+        unitPrice: 0.00
+      });
+    };
+
+    // --- Modal de Personalización ---
+    window.openCustomizeModal = function(dishId) {
+      currentDish = MAIN_DISHES.find(d => d.id === dishId);
+      modalQty = 1;
+
+      document.getElementById('modal-icon').textContent = currentDish.icon;
+      document.getElementById('modal-title').textContent = currentDish.name;
+      document.getElementById('modal-subtitle').textContent = currentDish.description;
+
+      const body = document.getElementById('modal-body');
+      let html = '';
+
+      // 1. Variantes / Tamaños
+      if (currentDish.variants) {
+        html += `
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">1. Elige opción / tamaño</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${currentDish.variants.map((v, i) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="modal-variant" value="${i}" ${i === 0 ? 'checked' : ''} onchange="updateModalPrice()" class="peer sr-only" />
+                  <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-brand-dark text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                    <span>${v.label}</span>
+                    <span class="font-extrabold">${formatPrice(v.price)}</span>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Cantidad (Muslitos / Salchichas)
+      if (currentDish.hasQty) {
+        html += `
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Cantidad de unidades (${formatPrice(currentDish.basePrice)}/ud)</h4>
+            <div class="flex items-center justify-between bg-brand-dark border border-white/15 rounded-xl px-4 py-3">
+              <span class="text-sm font-semibold text-gray-200">Unidades</span>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg text-white">-</button>
+                <span id="modal-qty-display" class="w-8 text-center font-extrabold text-lg">1</span>
+                <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg text-white">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. Ingredientes personalizables (checkboxes)
+      if (currentDish.ingredients && currentDish.ingredients.length > 0) {
+        html += `
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Ingredientes (marca o desmarca a tu gusto)</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${currentDish.ingredients.map(ing => {
+                // En la pizza de atún, todos marcados por defecto menos atún si se cambia; lo dejamos marcado para que el cliente quite lo que no quiera
+                return `
+                  <label class="cursor-pointer flex items-center gap-2 bg-brand-dark border border-white/10 hover:border-white/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-gray-200">
+                    <input type="checkbox" name="modal-ingredient" value="${ing}" checked class="accent-brand-red w-4 h-4 rounded" />
+                    <span>${ing}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+            ${currentDish.oliveChoice ? `
+              <div class="mt-3 flex flex-wrap items-center gap-3 bg-brand-dark/70 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs">
+                <span class="font-bold text-gray-300">Tipo de aceitunas:</span>
+                <label class="flex items-center gap-1.5 cursor-pointer text-gray-200">
+                  <input type="radio" name="modal-olives" value="Negras" checked class="accent-brand-gold" /> Negras
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer text-gray-200">
+                  <input type="radio" name="modal-olives" value="Verdes" class="accent-brand-gold" /> Verdes
+                </label>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // 4. Patatas
+      if (currentDish.hasFries) {
+        html += `
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">¿Añadir Patatas?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="modal-fries" value="0|Sin patatas" checked onchange="updateModalPrice()" class="peer sr-only" />
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-brand-dark text-xs sm:text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                  <span>Sin patatas</span>
+                  <span>0,00 €</span>
+                </div>
+              </label>
+              ${currentDish.allowPlateFries ? `
+                <label class="cursor-pointer">
+                  <input type="radio" name="modal-fries" value="0.50|Con patatas del plato" onchange="updateModalPrice()" class="peer sr-only" />
+                  <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-brand-dark text-xs sm:text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                    <span>Con patatas (plato)</span>
+                    <span class="font-extrabold">+0,50 €</span>
+                  </div>
+                </label>
+              ` : ''}
+              <label class="cursor-pointer">
+                <input type="radio" name="modal-fries" value="1.00|Patatas Congeladas" onchange="updateModalPrice()" class="peer sr-only" />
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-brand-dark text-xs sm:text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                  <span>🍟 Patatas Congeladas</span>
+                  <span class="font-extrabold">+1,00 €</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="modal-fries" value="1.50|Patatas Caseras" onchange="updateModalPrice()" class="peer sr-only" />
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-brand-dark text-xs sm:text-sm font-semibold peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                  <span>🥔 Patatas Caseras</span>
+                  <span class="font-extrabold">+1,50 €</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. Bebida (+0,50 €)
+      html += `
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">¿Añadir Bebida? (+0,50 €)</h4>
+          <label class="flex items-center justify-between bg-brand-dark border border-white/15 rounded-xl px-4 py-3 cursor-pointer">
+            <span class="flex items-center gap-2.5 text-sm font-semibold text-gray-200">
+              <input type="checkbox" id="modal-drink-check" onchange="toggleModalDrink()" class="accent-brand-red w-4 h-4" />
+              Sí, añadir bebida bien fría
+            </span>
+            <span class="text-brand-gold font-extrabold text-sm">+0,50 €</span>
+          </label>
+          <div id="modal-drink-select-wrap" class="hidden mt-2.5">
+            <select id="modal-drink-select" class="w-full bg-brand-dark border border-brand-gold/50 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+              ${DRINKS.map(d => `<option value="${d}">${d}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `;
+
+      // 6. Salsas
+      html += `
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Elige tus Salsas (Gratis)</h4>
+          <div class="flex flex-wrap gap-2">
+            ${SAUCES.map(s => `
+              <label class="cursor-pointer">
+                <input type="checkbox" name="modal-sauce" value="${s}" class="peer sr-only" />
+                <div class="px-3.5 py-2 rounded-full border border-white/15 bg-brand-dark text-xs font-semibold text-gray-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
+                  ${s}
+                </div>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      body.innerHTML = html;
+      updateModalPrice();
+
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeCustomizeModal = function() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.changeModalQty = function(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty-display').textContent = modalQty;
+      updateModalPrice();
+    };
+
+    window.toggleModalDrink = function() {
+      const checked = document.getElementById('modal-drink-check').checked;
+      document.getElementById('modal-drink-select-wrap').classList.toggle('hidden', !checked);
+      updateModalPrice();
+    };
+
+    window.updateModalPrice = function() {
+      if (!currentDish) return;
+      let price = currentDish.basePrice;
+
+      if (currentDish.variants) {
+        const selected = document.querySelector('input[name="modal-variant"]:checked');
+        if (selected) {
+          price = currentDish.variants[parseInt(selected.value, 10)].price;
+        }
+      }
+
+      if (currentDish.hasQty) {
+        price = price * modalQty;
+      }
+
+      const friesRadio = document.querySelector('input[name="modal-fries"]:checked');
+      if (friesRadio) {
+        price += parseFloat(friesRadio.value.split('|')[0]);
+      }
+
+      const drinkCheck = document.getElementById('modal-drink-check');
+      if (drinkCheck && drinkCheck.checked) {
+        price += 0.50;
+      }
+
+      document.getElementById('modal-total-price').textContent = formatPrice(price);
+    };
+
+    window.confirmModalAddToCart = function() {
+      if (!currentDish) return;
+
+      let price = currentDish.basePrice;
+      let detailsParts = [];
+      let itemName = currentDish.name;
+
+      // Variante
+      if (currentDish.variants) {
+        const selected = document.querySelector('input[name="modal-variant"]:checked');
+        const variant = currentDish.variants[parseInt(selected.value, 10)];
+        price = variant.price;
+        detailsParts.push(variant.label);
+      }
+
+      // Cantidad
+      if (currentDish.hasQty) {
+        price = price * modalQty;
+        detailsParts.push(`${modalQty} ${modalQty === 1 ? 'ud' : 'uds'}`);
+      }
+
+      // Ingredientes
+      if (currentDish.ingredients && currentDish.ingredients.length > 0) {
+        const checkedIngs = Array.from(document.querySelectorAll('input[name="modal-ingredient"]:checked')).map(el => el.value);
+        const uncheckedIngs = currentDish.ingredients.filter(i => !checkedIngs.includes(i));
+
+        if (currentDish.id === 'bowl') {
+          detailsParts.push(checkedIngs.length ? `Con: ${checkedIngs.join(', ')}` : 'Bowl vacío');
+        } else {
+          if (uncheckedIngs.length > 0) {
+            detailsParts.push(`Sin: ${uncheckedIngs.join(', ')}`);
+          } else {
+            detailsParts.push('Con todos los ingredientes');
+          }
+        }
+
+        if (currentDish.oliveChoice && checkedIngs.includes('Aceitunas')) {
+          const oliveType = document.querySelector('input[name="modal-olives"]:checked').value;
+          detailsParts.push(`Aceitunas ${oliveType.toLowerCase()}`);
+        }
+      }
+
+      // Patatas
+      const friesRadio = document.querySelector('input[name="modal-fries"]:checked');
+      if (friesRadio) {
+        const [fPrice, fLabel] = friesRadio.value.split('|');
+        const fp = parseFloat(fPrice);
+        price += fp;
+        if (fp > 0) detailsParts.push(fLabel);
+      }
+
+      // Bebida
+      const drinkCheck = document.getElementById('modal-drink-check');
+      if (drinkCheck && drinkCheck.checked) {
+        price += 0.50;
+        const drinkName = document.getElementById('modal-drink-select').value;
+        detailsParts.push(`Bebida: ${drinkName}`);
+      }
+
+      // Salsas
+      const sauces = Array.from(document.querySelectorAll('input[name="modal-sauce"]:checked')).map(el => el.value);
+      if (sauces.length > 0) {
+        detailsParts.push(`Salsas: ${sauces.join(', ')}`);
+      }
+
+      addToCartItem({
+        name: itemName,
+        icon: currentDish.icon,
+        details: detailsParts.join(' · '),
+        unitPrice: price
+      });
+
+      closeCustomizeModal();
+    };
+
+    // --- Carrito ---
+    function addToCartItem(item) {
+      const key = `${item.name}|${item.details}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, key, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${item.name} añadido`);
+    }
+
+    window.updateCartItemQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    };
+
+    window.removeCartItem = function(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('header-cart-total').textContent = formatPrice(subtotal);
+      document.getElementById('floating-cart-count').textContent = totalItems;
+      document.getElementById('floating-cart-total').textContent = formatPrice(subtotal);
+
+      const container = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('cart-empty-state');
+      const form = document.getElementById('checkout-form');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      form.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-brand-dark border border-white/10 rounded-xl p-3 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-xl mt-0.5">${item.icon}</span>
+            <div>
+              <h4 class="text-sm font-bold text-white leading-tight">${item.name}</h4>
+              <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">${item.details}</p>
+              <span class="text-xs font-extrabold text-brand-gold block mt-1">${formatPrice(item.unitPrice * item.qty)}</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <button onclick="removeCartItem(${idx})" class="text-gray-500 hover:text-brand-red text-xs" title="Eliminar">✕</button>
+            <div class="flex items-center gap-1.5 bg-brand-card border border-white/10 rounded-lg px-1.5 py-0.5">
+              <button onclick="updateCartItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold text-gray-300 hover:text-white">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="updateCartItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold text-gray-300 hover:text-white">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('summary-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('summary-total').textContent = formatPrice(subtotal + DELIVERY_FEE);
+    }
+
+    // Abrir / Cerrar panel del carrito
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('header-cart-btn').addEventListener('click', openCart);
+    document.getElementById('floating-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Envío del formulario y confirmación
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const notes = document.getElementById('cust-notes').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+
+      const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+      const total = subtotal + DELIVERY_FEE;
+
+      const summaryHTML = `
+        <div class="pb-2 border-b border-white/10">
+          <p><strong class="text-brand-gold">Cliente:</strong> ${name}</p>
+          <p><strong class="text-brand-gold">Dirección:</strong> ${address}</p>
+          <p><strong class="text-brand-gold">Teléfono:</strong> ${phone}</p>
+          <p><strong class="text-brand-gold">Pago:</strong> ${payment}</p>
+          ${notes ? `<p><strong class="text-brand-gold">Notas:</strong> ${notes}</p>` : ''}
+        </div>
+        <div class="space-y-1.5 py-1">
+          ${cart.map(i => `
+            <div class="flex justify-between gap-2">
+              <span><strong>${i.qty}x ${i.name}</strong> <span class="text-gray-400 text-[11px]">(${i.details})</span></span>
+              <span class="font-bold whitespace-nowrap">${formatPrice(i.unitPrice * i.qty)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-2 border-t border-white/10 space-y-1">
+          <div class="flex justify-between text-gray-400"><span>Envío</span><span>1,00 €</span></div>
+          <div class="flex justify-between text-base font-extrabold text-brand-gold"><span>TOTAL</span><span>${formatPrice(total)}</span></div>
+        </div>
+      `;
+
+      document.getElementById('confirm-summary').innerHTML = summaryHTML;
+      closeCart();
+
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      cart = [];
+      updateCartUI();
+      this.reset();
+    });
+
+    document.getElementById('close-confirm-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Inicialización
+    renderPlatos();
+    renderBebidas();
+    renderSalsas();
+    updateCartUI();
+  </script>
 </body>
 </html>
