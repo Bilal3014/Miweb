@@ -1189,3 +1189,40 @@
   </script>
 </body>
 </html>
+<script>
+  (function () {
+    const WHATSAPP_NUM = "34624200849";
+
+    function recogerTextoPedido() {
+      const carrito = document.querySelector("#cart-items, .cart-items, [data-cart]");
+      const total = document.querySelector("#cart-total, .cart-total, [data-total]");
+      const nombre = document.querySelector('input[name*="nombre" i], #nombre')?.value?.trim() || "";
+      const direccion = document.querySelector('input[name*="dir" i], #direccion, textarea')?.value?.trim() || "";
+      const pago = document.querySelector('select[name*="pago" i], input[name="pago"]:checked, #pago')?.value || "";
+
+      let msg = "🍔 *NUEVO PEDIDO - BH FAST FOOD*\n";
+      if (carrito && carrito.innerText.trim()) {
+        msg += "\n" + carrito.innerText.trim() + "\n";
+      }
+      if (total && total.innerText.trim()) {
+        msg += "\n*Total:* " + total.innerText.trim();
+      }
+      if (nombre) msg += "\n*Nombre:* " + nombre;
+      if (direccion) msg += "\n*Dirección:* " + direccion;
+      if (pago) msg += "\n*Pago:* " + pago;
+      return msg;
+    }
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button, [type='submit']");
+      if (!btn) return;
+      const texto = (btn.innerText || btn.value || "").toLowerCase();
+      if (!texto.includes("confirmar")) return;
+
+      setTimeout(function () {
+        const url = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(recogerTextoPedido());
+        window.open(url, "_blank", "noopener");
+      }, 150);
+    }, true);
+  })();
+</script>
