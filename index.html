@@ -252,9 +252,9 @@
           <span class="text-2xl">🥣</span>
           <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">NUESTRAS <span class="text-brand-gold">SALSAS</span></h3>
         </div>
-        <span class="text-xs sm:text-sm text-brand-gold font-semibold">0,50 € cada botecito</span>
+        <span class="text-xs sm:text-sm text-brand-gold font-semibold">0,25 € cada botecito</span>
       </div>
-      <p class="text-sm text-gray-400">Cada botecito de salsa cuesta <strong class="text-brand-gold">0,50 €</strong>, tanto al personalizar tu plato como al pedirlo aparte.</p>
+      <p class="text-sm text-gray-400">Cada botecito de salsa cuesta <strong class="text-brand-gold">0,25 €</strong>, tanto al personalizar tu plato como al pedirlo aparte.</p>
       <div id="salsas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <!-- Generado por JS -->
       </div>
@@ -506,7 +506,7 @@
   <!-- Lógica JavaScript -->
   <script>
     const DELIVERY_FEE = 1.00;
-    const SAUCE_PRICE = 0.50;
+    const SAUCE_PRICE = 0.25;
 
     const DRINKS = [
       'Fanta Naranja',
@@ -753,7 +753,7 @@
           <div>
             <span class="text-3xl block mb-2">🥣</span>
             <h4 class="text-sm font-bold text-white">${sauce}</h4>
-            <span class="text-[11px] text-brand-gold font-semibold block mt-1">0,50 € / botecito</span>
+            <span class="text-[11px] text-brand-gold font-semibold block mt-1">0,25 € / botecito</span>
           </div>
           <button onclick="addStandaloneSauce('${sauce}')" class="mt-4 w-full bg-white/10 hover:bg-brand-red text-white text-xs font-bold py-2 rounded-lg transition-all active:scale-95">
             + Añadir aparte
@@ -923,7 +923,7 @@
       // 6. Salsas
       html += `
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Elige tus Salsas (0,50 € cada botecito)</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Elige tus Salsas (0,25 € cada botecito)</h4>
           <div class="flex flex-wrap gap-2">
             ${SAUCES.map(s => `
               <label class="cursor-pointer">
