@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -1264,7 +1264,11 @@
       const order = orders[index];
       const createdAt = Number(order.createdAt || Date.parse(order.date));
       if (!Number.isFinite(createdAt) || Date.now() - createdAt > ORDER_CHANGE_WINDOW_MS) return alert('⏱️ El plazo para modificar o cancelar este pedido es de 5 minutos desde que lo realizaste. Ese plazo ya ha terminado.');
-      if (!confirm(`¿Quieres cancelar el pedido ${order.id}? Se abrirá WhatsApp para avisar al negocio.`)) return;
+      const whatsappTab = window.open('about:blank', '_blank');
+      if (!confirm(`¿Quieres cancelar el pedido ${order.id}? Se preparará un WhatsApp para avisar al negocio.`)) {
+        if (whatsappTab) whatsappTab.close();
+        return;
+      }
       const message = [
         '❌ SOLICITUD DE CANCELACIÓN - BH FAST FOOD',
         `Pedido: ${order.id}`,
@@ -1276,8 +1280,8 @@
         'Solicito cancelar este pedido. Por favor, confirmad la cancelación.'
       ].join('\n');
       const whatsappUrl = `https://wa.me/34624200849?text=${encodeURIComponent(message)}`;
-      // Navegar en la pestaña actual evita el bloqueo de ventanas emergentes.
-      window.location.assign(whatsappUrl);
+      if (whatsappTab) whatsappTab.location.href = whatsappUrl;
+      else window.location.href = whatsappUrl;
       orders.splice(index, 1);
       localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
       renderOrders();
@@ -1320,8 +1324,8 @@
     document.getElementById('checkout-form').addEventListener('submit', function(e) {
       e.preventDefault();
       if (cart.length === 0) return;
-      // No usamos window.open: el submit puede ser sintético y el navegador bloquearía la ventana.
-      // El botón visible del modal abre WhatsApp mediante un clic real del usuario.
+      // Abrir una pestaña de WhatsApp directamente durante el clic para evitar bloqueadores de ventanas emergentes.
+      const whatsappTab = window.open('about:blank', '_blank');
 
       const name = document.getElementById('cust-name').value.trim();
       const street = document.getElementById('cust-street').value.trim();
@@ -1398,9 +1402,12 @@
       editingOrderCreatedAt = null;
       const sendLink = document.getElementById('send-whatsapp-link');
       sendLink.href = whatsappUrl;
-      // Dejamos el enlace visible para que el cliente lo pulse directamente.
-      // Así evitamos el mensaje de navegador no disponible/bloqueo de ventanas emergentes.
-      sendLink.focus();
+      if (whatsappTab) {
+        whatsappTab.location.href = whatsappUrl;
+      } else {
+        // El enlace visible del modal seguirá disponible si el navegador bloquea la pestaña.
+        sendLink.focus();
+      }
 
       closeCart();
 
