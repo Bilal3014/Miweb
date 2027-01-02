@@ -153,6 +153,12 @@
         “Sabor que te hace volver”
       </p>
 
+      <div class="max-w-2xl mx-auto mb-7 rounded-2xl border border-brand-gold/60 bg-brand-card/90 px-5 py-4 shadow-[0_0_24px_rgba(255,183,3,0.18)]">
+        <p class="font-display text-xl sm:text-2xl md:text-3xl font-extrabold italic text-brand-gold tracking-wide">
+          «Tu próximo vicio tiene nombre: BH FAST FOOD»
+        </p>
+      </div>
+
       <p class="max-w-2xl mx-auto text-gray-300 text-sm sm:text-base mb-8">
         Hamburguesas, pizzas recién hechas, muslitos especiados, platos al horno, hot dogs, pasticcio y salchichas.
         Personaliza tus ingredientes, añade patatas caseras o congeladas, bebida y tus salsas favoritas en <strong class="text-white">El Ejido (Almería)</strong>.
@@ -269,6 +275,11 @@
       <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mt-3">
         Añade tus platos, bebidas y botecitos de salsa al carrito. Después introduce tus datos de entrega y elige cómo quieres pagar.
       </p>
+      <p class="mt-4 text-lg sm:text-xl font-extrabold italic text-brand-gold">«Tu próximo vicio tiene nombre: BH FAST FOOD»</p>
+      <div class="mt-4 max-w-3xl mx-auto rounded-xl border-2 border-brand-red bg-brand-dark p-4 text-left">
+        <p class="text-center text-brand-redBright font-display text-xl sm:text-2xl tracking-wide">⏱️ IMPORTANTE: SOLO 5 MINUTOS</p>
+        <p class="text-sm sm:text-base text-white text-center mt-1">Dispones de un máximo de <strong class="text-brand-gold">5 minutos desde que realizas el pedido</strong> para solicitar cualquier modificación o cancelación. Pasado ese plazo, ya no podrás hacerlo desde la web.</p>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mt-6 text-sm">
         <div class="bg-brand-dark rounded-xl p-4 border border-white/10"><strong class="text-brand-gold block mb-1">1. Elige</strong>Selecciona tus productos de la carta.</div>
         <div class="bg-brand-dark rounded-xl p-4 border border-white/10"><strong class="text-brand-gold block mb-1">2. Revisa</strong>Comprueba cantidades y precio total.</div>
@@ -1173,6 +1184,9 @@
 
     // Historial local de pedidos (se conserva en este navegador/dispositivo).
     const ORDER_STORAGE_KEY = 'bh_fast_food_orders_v1';
+    const ORDER_CHANGE_WINDOW_MS = 5 * 60 * 1000;
+    let editingOrderId = null;
+    let editingOrderCreatedAt = null;
     function getSavedOrders() {
       try { return JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]'); }
       catch (_) { return []; }
@@ -1197,10 +1211,11 @@
           <p class="text-xs text-gray-400 mt-2"><strong>Entrega:</strong> ${escapeOrderText(order.street)}, ${escapeOrderText(order.address)}</p>
           <p class="text-xs text-gray-400"><strong>Nota:</strong> ${escapeOrderText(order.notes || 'Sin notas')}</p>
           <div class="grid grid-cols-2 gap-2 mt-4">
-            <button type="button" onclick="window.editSavedOrder('${'${order.id}'}')" class="rounded-lg bg-brand-gold text-black font-extrabold text-xs py-2.5">✏️ MODIFICAR</button>
-            <button type="button" onclick="window.cancelSavedOrder('${'${order.id}'}')" class="rounded-lg bg-brand-red text-white font-extrabold text-xs py-2.5">✕ CANCELAR</button>
+            <button type="button" onclick="window.editSavedOrder('${'${order.id}'}')" ${Date.now() - Number(order.createdAt || Date.parse(order.date)) > ORDER_CHANGE_WINDOW_MS ? 'disabled' : ''} class="rounded-lg bg-brand-gold text-black font-extrabold text-xs py-2.5 disabled:opacity-40 disabled:cursor-not-allowed">✏️ MODIFICAR</button>
+            <button type="button" onclick="window.cancelSavedOrder('${'${order.id}'}')" ${Date.now() - Number(order.createdAt || Date.parse(order.date)) > ORDER_CHANGE_WINDOW_MS ? 'disabled' : ''} class="rounded-lg bg-brand-red text-white font-extrabold text-xs py-2.5 disabled:opacity-40 disabled:cursor-not-allowed">✕ CANCELAR</button>
           </div>
-          <p class="text-[10px] text-gray-500 mt-2">Si ya enviaste el pedido por WhatsApp, cualquier cambio o cancelación debe comunicarse también al negocio.</p>
+          <p class="text-xs font-bold text-brand-gold mt-2">⏱️ Modificaciones y cancelaciones: máximo 5 minutos desde la realización del pedido.</p>
+          <p class="text-[10px] text-gray-500 mt-1">La solicitud debe enviarse por WhatsApp. Si ya enviaste el pedido, el negocio debe confirmar el cambio o la cancelación.</p>
         </article>`).join('');
     }
     function escapeOrderText(value) {
@@ -1214,9 +1229,13 @@
       const index = orders.findIndex(order => String(order.id) === String(orderId));
       if (index < 0) return alert('No se encuentra ese pedido en este navegador.');
       const order = orders[index];
+      const createdAt = Number(order.createdAt || Date.parse(order.date));
+      if (!Number.isFinite(createdAt) || Date.now() - createdAt > ORDER_CHANGE_WINDOW_MS) return alert('⏱️ El plazo para modificar o cancelar este pedido es de 5 minutos desde que lo realizaste. Ese plazo ya ha terminado.');
       if (!order.items || order.items.some(item => typeof item.unitPrice !== 'number')) {
         return alert('Este pedido es de una versión anterior. No se puede recuperar para editarlo; vuelve a crear el pedido desde la carta.');
       }
+      editingOrderId = String(order.id);
+      editingOrderCreatedAt = createdAt;
       cart = order.items.map(item => ({
         name: item.name, icon: item.icon || '🍔', details: item.details || '',
         unitPrice: item.unitPrice, qty: item.qty,
@@ -1237,19 +1256,36 @@
       showToast('Pedido recuperado: modifica los productos y confirma de nuevo');
     };
 
-    // Cancelar: elimina el registro local y abre WhatsApp para avisar al negocio.
+    // Cancelar: abre WhatsApp directamente y deja preparado el aviso al negocio.
     window.cancelSavedOrder = function(orderId) {
       const orders = getSavedOrders();
       const index = orders.findIndex(order => String(order.id) === String(orderId));
       if (index < 0) return alert('No se encuentra ese pedido en este navegador.');
       const order = orders[index];
-      if (!confirm(`¿Quieres cancelar el pedido ${order.id}? También se abrirá WhatsApp para avisar al negocio.`)) return;
+      const createdAt = Number(order.createdAt || Date.parse(order.date));
+      if (!Number.isFinite(createdAt) || Date.now() - createdAt > ORDER_CHANGE_WINDOW_MS) return alert('⏱️ El plazo para modificar o cancelar este pedido es de 5 minutos desde que lo realizaste. Ese plazo ya ha terminado.');
+      const whatsappTab = window.open('about:blank', '_blank');
+      if (!confirm(`¿Quieres cancelar el pedido ${order.id}? Se preparará un WhatsApp para avisar al negocio.`)) {
+        if (whatsappTab) whatsappTab.close();
+        return;
+      }
+      const message = [
+        '❌ SOLICITUD DE CANCELACIÓN - BH FAST FOOD',
+        `Pedido: ${order.id}`,
+        `Cliente: ${order.name}`,
+        `Teléfono: ${order.phone || 'No indicado'}`,
+        'Productos:',
+        ...(order.items || []).map(item => `- ${item.qty} x ${item.name} (${item.details || 'sin detalles'})`),
+        '',
+        'Solicito cancelar este pedido. Por favor, confirmad la cancelación.'
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/34624200849?text=${encodeURIComponent(message)}`;
+      if (whatsappTab) whatsappTab.location.href = whatsappUrl;
+      else window.location.href = whatsappUrl;
       orders.splice(index, 1);
       localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
       renderOrders();
-      const message = `❌ SOLICITUD DE CANCELACIÓN - BH FAST FOOD\nPedido: ${order.id}\nCliente: ${order.name}\nSolicito cancelar este pedido. Por favor, confirmad la cancelación.`;
-      window.open(`https://wa.me/34624200849?text=${encodeURIComponent(message)}`, '_blank');
-      alert('Se ha abierto WhatsApp para solicitar la cancelación. La cancelación solo queda confirmada cuando el negocio la acepte.');
+      alert('WhatsApp se ha preparado. Pulsa ENVIAR para que el negocio reciba la solicitud. La cancelación queda pendiente de aceptación.');
     };
 
     // Confirmación directa: evita requestSubmit y la validación nativa del navegador.
@@ -1328,7 +1364,8 @@
 
       // Guardar el pedido en la ventana de pedidos de este navegador.
       const order = {
-        id: String(Date.now()).slice(-7),
+        id: editingOrderId || String(Date.now()).slice(-7),
+        createdAt: editingOrderCreatedAt || Date.now(),
         date: new Date().toLocaleString('es-ES'),
         name, street, address, phone, notes, payment,
         items: cart.map(item => ({ name: item.name, icon: item.icon || '🍔', details: item.details || '', qty: item.qty, unitPrice: item.unitPrice })),
@@ -1344,8 +1381,9 @@
       const orderLines = cart.map((item, index) =>
         `${index + 1}. ${item.qty} x ${item.name}\n   Detalles: ${item.details || 'Sin detalles adicionales'}\n   Precio: ${formatPrice(item.unitPrice * item.qty)}`
       ).join('\n\n');
+      const wasModification = Boolean(editingOrderId);
       const whatsappMessage = [
-        '🍔 NUEVO PEDIDO - BH FAST FOOD',
+        wasModification ? '✏️ MODIFICACIÓN DE PEDIDO - BH FAST FOOD' : '🍔 NUEVO PEDIDO - BH FAST FOOD',
         `🧾 Pedido: ${order.id}`,
         '',
         `👤 Cliente: ${name}`,
@@ -1360,6 +1398,8 @@
         `💶 TOTAL: ${formatPrice(total)}`
       ].join('\n');
       const whatsappUrl = `https://wa.me/34624200849?text=${encodeURIComponent(whatsappMessage)}`;
+      editingOrderId = null;
+      editingOrderCreatedAt = null;
       const sendLink = document.getElementById('send-whatsapp-link');
       sendLink.href = whatsappUrl;
       if (whatsappTab) {
