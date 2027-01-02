@@ -114,6 +114,9 @@
         <a href="#info" class="hidden sm:inline-block text-sm font-semibold text-gray-300 hover:text-brand-gold transition-colors">
           Horarios y Envío
         </a>
+        <a href="#pedidos" class="hidden sm:inline-block text-sm font-semibold text-gray-300 hover:text-brand-gold transition-colors">
+          Pedidos
+        </a>
         <button id="header-cart-btn" class="relative bg-brand-card hover:bg-neutral-800 border border-brand-red/60 text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 transition-all active:scale-95">
           <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -156,7 +159,7 @@
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-        <a href="#carta" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider px-8 py-4 rounded-xl shadow-[0_0_25px_rgba(229,9,20,0.5)] transition-all hover:scale-105 active:scale-95">
+        <a href="#pedidos" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider px-8 py-4 rounded-xl shadow-[0_0_25px_rgba(229,9,20,0.5)] transition-all hover:scale-105 active:scale-95">
           ¡HAZ TU PEDIDO!
         </a>
         <div class="flex items-center gap-2 text-sm text-gray-300 bg-brand-card border border-white/10 px-5 py-3.5 rounded-xl">
@@ -236,7 +239,7 @@
         </div>
         <span class="text-xs sm:text-sm text-brand-gold font-semibold">Bien frías · 33cl</span>
       </div>
-      <p class="text-sm text-gray-400">Puedes pedirlas sueltas (1,00 €) o añadirlas como combo por solo <strong class="text-brand-gold">+0,50 €</strong> al personalizar cualquier plato principal.</p>
+      <p class="text-sm text-gray-400">Todas las bebidas cuestan <strong class="text-brand-gold">0,80 €</strong>, tanto sueltas como al añadirlas a un plato al personalizar cualquier plato principal.</p>
       <div id="bebidas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         <!-- Generado por JS -->
       </div>
@@ -249,14 +252,43 @@
           <span class="text-2xl">🥣</span>
           <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">NUESTRAS <span class="text-brand-gold">SALSAS</span></h3>
         </div>
-        <span class="text-xs sm:text-sm text-brand-gold font-semibold">¡Elige tu favorita!</span>
+        <span class="text-xs sm:text-sm text-brand-gold font-semibold">0,50 € cada botecito</span>
       </div>
-      <p class="text-sm text-gray-400">Todas las salsas están disponibles para añadir gratis al personalizar tu plato o para pedirlas aparte.</p>
+      <p class="text-sm text-gray-400">Cada botecito de salsa cuesta <strong class="text-brand-gold">0,50 €</strong>, tanto al personalizar tu plato como al pedirlo aparte.</p>
       <div id="salsas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <!-- Generado por JS -->
       </div>
     </section>
   </main>
+
+  <!-- Apartado visible de PEDIDOS -->
+  <section id="pedidos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="bg-brand-card border border-brand-red/40 rounded-2xl p-6 sm:p-8 text-center neon-border">
+      <span class="text-4xl">🛵</span>
+      <h2 class="font-display text-3xl sm:text-4xl text-white mt-3">HAZ TU <span class="text-brand-redBright">PEDIDO</span></h2>
+      <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mt-3">
+        Añade tus platos, bebidas y botecitos de salsa al carrito. Después introduce tus datos de entrega y elige cómo quieres pagar.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mt-6 text-sm">
+        <div class="bg-brand-dark rounded-xl p-4 border border-white/10"><strong class="text-brand-gold block mb-1">1. Elige</strong>Selecciona tus productos de la carta.</div>
+        <div class="bg-brand-dark rounded-xl p-4 border border-white/10"><strong class="text-brand-gold block mb-1">2. Revisa</strong>Comprueba cantidades y precio total.</div>
+        <div class="bg-brand-dark rounded-xl p-4 border border-white/10"><strong class="text-brand-gold block mb-1">3. Completa</strong>Rellena tus datos de entrega y pago.</div>
+      </div>
+      <button id="orders-open-cart-btn" type="button" class="mt-6 bg-brand-red hover:bg-brand-redBright text-white font-display text-lg tracking-wider px-8 py-3 rounded-xl transition-all active:scale-95">
+        ABRIR MI PEDIDO
+      </button>
+    </div>
+    <div class="mt-6 bg-brand-card border border-brand-gold/30 rounded-2xl p-5">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <h3 class="font-display text-2xl text-white">VENTANA DE <span class="text-brand-gold">PEDIDOS</span></h3>
+        <span id="orders-count" class="text-xs font-bold text-brand-gold">0 pedidos</span>
+      </div>
+      <p class="text-sm text-gray-400 mt-1">Aquí aparecen los pedidos realizados desde este navegador.</p>
+      <div id="orders-list" class="mt-4 space-y-3">
+        <p id="orders-empty" class="text-sm text-gray-400 bg-brand-dark rounded-xl p-4">Todavía no hay pedidos.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- Modal de Personalización de Plato Principal -->
   <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
@@ -353,8 +385,13 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-300 mb-1">Dirección completa en El Ejido *</label>
-          <input type="text" id="cust-address" required placeholder="Calle, número, piso, portal..." class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Calle *</label>
+          <input type="text" id="cust-street" required placeholder="Ej. Calle Mayor" class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Número, piso, puerta u otros detalles *</label>
+          <input type="text" id="cust-address" required placeholder="Ej. número 12, 2.º B" class="w-full bg-brand-dark border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors" />
         </div>
 
         <div>
@@ -404,7 +441,7 @@
         </div>
       </div>
 
-      <button type="submit" form="checkout-form" class="w-full bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider py-3.5 rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.45)] transition-all active:scale-95">
+      <button type="button" id="confirm-order-btn" onclick="window.confirmOrderClick()" class="w-full bg-brand-red hover:bg-brand-redBright text-white font-display text-xl tracking-wider py-3.5 rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.45)] transition-all active:scale-95">
         CONFIRMAR PEDIDO
       </button>
     </div>
@@ -416,17 +453,18 @@
       <div class="w-16 h-16 mx-auto rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-4xl">
         ✅
       </div>
-      <h3 class="font-display text-3xl text-white tracking-wide">¡PEDIDO <span class="text-brand-gold">CONFIRMADO!</span></h3>
+      <h3 class="font-display text-3xl text-white tracking-wide">¡PEDIDO <span class="text-brand-gold">LISTO Y EN MARCHA!</span></h3>
       <p class="text-sm text-gray-300">
-        Gracias por pedir en <strong class="text-white">BH Fast Food</strong>. Ya estamos preparando tu comida recién hecha.
+        Tu pedido está preparado. Para que BH Fast Food reciba el aviso, confirma el mensaje que se abre en WhatsApp pulsando <strong class="text-white">ENVIAR</strong>.
       </p>
 
       <div id="confirm-summary" class="text-left bg-brand-dark border border-white/10 rounded-xl p-4 text-xs sm:text-sm space-y-2 max-h-60 overflow-y-auto">
         <!-- Generado por JS -->
       </div>
 
-      <div class="bg-brand-red/15 border border-brand-red/40 rounded-xl p-3 text-sm font-semibold text-yellow-200">
-        ⏱️ Tiempo estimado de entrega: 30 - 60 minutos
+      <a id="send-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="block bg-green-600 hover:bg-green-500 text-white font-extrabold py-3 rounded-xl transition-colors">📲 ABRIR WHATSAPP Y ENVIAR PEDIDO</a>
+      <div class="bg-brand-red/15 border border-brand-red/40 rounded-xl p-3 text-xs font-semibold text-yellow-200">
+        El pedido queda guardado en esta ventana. El aviso al móvil del negocio solo se envía cuando pulses ENVIAR en WhatsApp.
       </div>
 
       <button id="close-confirm-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-extrabold py-3 rounded-xl transition-colors">
@@ -468,6 +506,7 @@
   <!-- Lógica JavaScript -->
   <script>
     const DELIVERY_FEE = 1.00;
+    const SAUCE_PRICE = 0.50;
 
     const DRINKS = [
       'Fanta Naranja',
@@ -697,7 +736,7 @@
             <h4 class="text-sm font-bold text-white leading-tight">${drink}</h4>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <span class="text-base font-extrabold text-brand-gold">1,00 €</span>
+            <span class="text-base font-extrabold text-brand-gold">0,80 €</span>
             <button onclick="addStandaloneDrink('${drink}')" class="bg-brand-red hover:bg-brand-redBright text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all active:scale-95">
               + Añadir
             </button>
@@ -714,7 +753,7 @@
           <div>
             <span class="text-3xl block mb-2">🥣</span>
             <h4 class="text-sm font-bold text-white">${sauce}</h4>
-            <span class="text-[11px] text-green-400 font-semibold block mt-1">Gratis con tu plato</span>
+            <span class="text-[11px] text-brand-gold font-semibold block mt-1">0,50 € / botecito</span>
           </div>
           <button onclick="addStandaloneSauce('${sauce}')" class="mt-4 w-full bg-white/10 hover:bg-brand-red text-white text-xs font-bold py-2 rounded-lg transition-all active:scale-95">
             + Añadir aparte
@@ -728,7 +767,7 @@
         name: drink,
         icon: '🥤',
         details: 'Bebida suelta (33cl)',
-        unitPrice: 1.00
+        unitPrice: 0.80
       });
     };
 
@@ -737,7 +776,7 @@
         name: `Salsa: ${sauce}`,
         icon: '🥣',
         details: 'Tarrina extra',
-        unitPrice: 0.00
+        unitPrice: SAUCE_PRICE
       });
     };
 
@@ -862,16 +901,16 @@
         `;
       }
 
-      // 5. Bebida (+0,50 €)
+      // 5. Bebida (0,80 €)
       html += `
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">¿Añadir Bebida? (+0,50 €)</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">¿Añadir Bebida? (0,80 €)</h4>
           <label class="flex items-center justify-between bg-brand-dark border border-white/15 rounded-xl px-4 py-3 cursor-pointer">
             <span class="flex items-center gap-2.5 text-sm font-semibold text-gray-200">
               <input type="checkbox" id="modal-drink-check" onchange="toggleModalDrink()" class="accent-brand-red w-4 h-4" />
               Sí, añadir bebida bien fría
             </span>
-            <span class="text-brand-gold font-extrabold text-sm">+0,50 €</span>
+            <span class="text-brand-gold font-extrabold text-sm">+0,80 €</span>
           </label>
           <div id="modal-drink-select-wrap" class="hidden mt-2.5">
             <select id="modal-drink-select" class="w-full bg-brand-dark border border-brand-gold/50 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
@@ -884,11 +923,11 @@
       // 6. Salsas
       html += `
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Elige tus Salsas (Gratis)</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-gold mb-2">Elige tus Salsas (0,50 € cada botecito)</h4>
           <div class="flex flex-wrap gap-2">
             ${SAUCES.map(s => `
               <label class="cursor-pointer">
-                <input type="checkbox" name="modal-sauce" value="${s}" class="peer sr-only" />
+                <input type="checkbox" name="modal-sauce" value="${s}" onchange="updateModalPrice()" class="peer sr-only" />
                 <div class="px-3.5 py-2 rounded-full border border-white/15 bg-brand-dark text-xs font-semibold text-gray-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-gold transition-all">
                   ${s}
                 </div>
@@ -948,8 +987,11 @@
 
       const drinkCheck = document.getElementById('modal-drink-check');
       if (drinkCheck && drinkCheck.checked) {
-        price += 0.50;
+        price += 0.80;
       }
+
+      const selectedSauces = document.querySelectorAll('input[name="modal-sauce"]:checked').length;
+      price += selectedSauces * SAUCE_PRICE;
 
       document.getElementById('modal-total-price').textContent = formatPrice(price);
     };
@@ -1002,13 +1044,13 @@
         const [fPrice, fLabel] = friesRadio.value.split('|');
         const fp = parseFloat(fPrice);
         price += fp;
-        if (fp > 0) detailsParts.push(fLabel);
+        detailsParts.push(fLabel);
       }
 
       // Bebida
       const drinkCheck = document.getElementById('modal-drink-check');
       if (drinkCheck && drinkCheck.checked) {
-        price += 0.50;
+        price += 0.80;
         const drinkName = document.getElementById('modal-drink-select').value;
         detailsParts.push(`Bebida: ${drinkName}`);
       }
@@ -1016,7 +1058,8 @@
       // Salsas
       const sauces = Array.from(document.querySelectorAll('input[name="modal-sauce"]:checked')).map(el => el.value);
       if (sauces.length > 0) {
-        detailsParts.push(`Salsas: ${sauces.join(', ')}`);
+        price += sauces.length * SAUCE_PRICE;
+        detailsParts.push(`Salsas (${sauces.length} x ${formatPrice(SAUCE_PRICE)}): ${sauces.join(', ')}`);
       }
 
       addToCartItem({
@@ -1124,15 +1167,132 @@
 
     document.getElementById('header-cart-btn').addEventListener('click', openCart);
     document.getElementById('floating-cart-btn').addEventListener('click', openCart);
+    document.getElementById('orders-open-cart-btn').addEventListener('click', openCart);
     document.getElementById('close-cart-btn').addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
+
+    // Historial local de pedidos (se conserva en este navegador/dispositivo).
+    const ORDER_STORAGE_KEY = 'bh_fast_food_orders_v1';
+    function getSavedOrders() {
+      try { return JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]'); }
+      catch (_) { return []; }
+    }
+    function renderOrders() {
+      const orders = getSavedOrders();
+      const list = document.getElementById('orders-list');
+      const count = document.getElementById('orders-count');
+      count.textContent = `${orders.length} ${orders.length === 1 ? 'pedido' : 'pedidos'}`;
+      if (!orders.length) {
+        list.innerHTML = '<p class="text-sm text-gray-400 bg-brand-dark rounded-xl p-4">Todavía no hay pedidos.</p>';
+        return;
+      }
+      list.innerHTML = orders.slice().reverse().map(order => `
+        <article class="bg-brand-dark border border-white/10 rounded-xl p-4">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div><p class="font-extrabold text-white">Pedido ${order.id}</p><p class="text-xs text-gray-400">${order.date}</p></div>
+            <span class="text-xs font-bold rounded-full px-3 py-1 ${order.status === 'Enviado por WhatsApp' ? 'bg-green-500/15 text-green-300' : 'bg-yellow-500/15 text-yellow-200'}">${order.status}</span>
+          </div>
+          <p class="text-sm text-gray-300 mt-2"><strong>Cliente:</strong> ${escapeOrderText(order.name)} · <strong>Total:</strong> ${order.total}</p>
+          <p class="text-xs text-gray-400 mt-1">${order.items.map(x => `${x.qty} × ${escapeOrderText(x.name)} — ${escapeOrderText(x.details || '')}`).join('<br>')}</p>
+          <p class="text-xs text-gray-400 mt-2"><strong>Entrega:</strong> ${escapeOrderText(order.street)}, ${escapeOrderText(order.address)}</p>
+          <p class="text-xs text-gray-400"><strong>Nota:</strong> ${escapeOrderText(order.notes || 'Sin notas')}</p>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button type="button" onclick="window.editSavedOrder('${'${order.id}'}')" class="rounded-lg bg-brand-gold text-black font-extrabold text-xs py-2.5">✏️ MODIFICAR</button>
+            <button type="button" onclick="window.cancelSavedOrder('${'${order.id}'}')" class="rounded-lg bg-brand-red text-white font-extrabold text-xs py-2.5">✕ CANCELAR</button>
+          </div>
+          <p class="text-[10px] text-gray-500 mt-2">Si ya enviaste el pedido por WhatsApp, cualquier cambio o cancelación debe comunicarse también al negocio.</p>
+        </article>`).join('');
+    }
+    function escapeOrderText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+
+    // Modificar un pedido local: recupera sus artículos y datos en el carrito.
+    window.editSavedOrder = function(orderId) {
+      const orders = getSavedOrders();
+      const index = orders.findIndex(order => String(order.id) === String(orderId));
+      if (index < 0) return alert('No se encuentra ese pedido en este navegador.');
+      const order = orders[index];
+      if (!order.items || order.items.some(item => typeof item.unitPrice !== 'number')) {
+        return alert('Este pedido es de una versión anterior. No se puede recuperar para editarlo; vuelve a crear el pedido desde la carta.');
+      }
+      cart = order.items.map(item => ({
+        name: item.name, icon: item.icon || '🍔', details: item.details || '',
+        unitPrice: item.unitPrice, qty: item.qty,
+        key: `${item.name}|${item.details || ''}`
+      }));
+      document.getElementById('cust-name').value = order.name || '';
+      document.getElementById('cust-street').value = order.street || '';
+      document.getElementById('cust-address').value = order.address || '';
+      document.getElementById('cust-phone').value = order.phone || '';
+      document.getElementById('cust-notes').value = order.notes || '';
+      const paymentRadio = document.querySelector(`input[name="payment"][value="${order.payment}"]`);
+      if (paymentRadio) paymentRadio.checked = true;
+      orders.splice(index, 1);
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+      renderOrders();
+      updateCartUI();
+      openCart();
+      showToast('Pedido recuperado: modifica los productos y confirma de nuevo');
+    };
+
+    // Cancelar: elimina el registro local y abre WhatsApp para avisar al negocio.
+    window.cancelSavedOrder = function(orderId) {
+      const orders = getSavedOrders();
+      const index = orders.findIndex(order => String(order.id) === String(orderId));
+      if (index < 0) return alert('No se encuentra ese pedido en este navegador.');
+      const order = orders[index];
+      if (!confirm(`¿Quieres cancelar el pedido ${order.id}? También se abrirá WhatsApp para avisar al negocio.`)) return;
+      orders.splice(index, 1);
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+      renderOrders();
+      const message = `❌ SOLICITUD DE CANCELACIÓN - BH FAST FOOD\nPedido: ${order.id}\nCliente: ${order.name}\nSolicito cancelar este pedido. Por favor, confirmad la cancelación.`;
+      window.open(`https://wa.me/34624200849?text=${encodeURIComponent(message)}`, '_blank');
+      alert('Se ha abierto WhatsApp para solicitar la cancelación. La cancelación solo queda confirmada cuando el negocio la acepte.');
+    };
+
+    // Confirmación directa: evita requestSubmit y la validación nativa del navegador.
+    // El evento submit se dispara de forma síncrona desde el clic y ejecuta la
+    // construcción del pedido y del enlace de WhatsApp definida más abajo.
+    window.confirmOrderClick = function() {
+      try {
+        if (!Array.isArray(cart) || cart.length === 0) {
+          alert('Tu carrito está vacío. Añade primero un producto.');
+          return;
+        }
+        const requiredFields = [
+          ['cust-name', 'Escribe tu nombre completo.'],
+          ['cust-street', 'Escribe el nombre de la calle.'],
+          ['cust-address', 'Escribe el número, piso o detalles de la dirección.'],
+          ['cust-phone', 'Escribe un teléfono de contacto.']
+        ];
+        for (const [id, message] of requiredFields) {
+          const field = document.getElementById(id);
+          if (!field || !field.value.trim()) {
+            alert(message);
+            if (field) field.focus();
+            return;
+          }
+        }
+        const form = document.getElementById('checkout-form');
+        if (!form) throw new Error('No se encuentra el formulario de pedido.');
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      } catch (error) {
+        console.error('Error al confirmar el pedido:', error);
+        alert('No se ha podido preparar el pedido. Recarga la página y vuelve a intentarlo.');
+      }
+    };
 
     // Envío del formulario y confirmación
     document.getElementById('checkout-form').addEventListener('submit', function(e) {
       e.preventDefault();
       if (cart.length === 0) return;
+      // Abrir una pestaña de WhatsApp directamente durante el clic para evitar bloqueadores de ventanas emergentes.
+      const whatsappTab = window.open('about:blank', '_blank');
 
       const name = document.getElementById('cust-name').value.trim();
+      const street = document.getElementById('cust-street').value.trim();
       const address = document.getElementById('cust-address').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
       const notes = document.getElementById('cust-notes').value.trim();
@@ -1144,6 +1304,7 @@
       const summaryHTML = `
         <div class="pb-2 border-b border-white/10">
           <p><strong class="text-brand-gold">Cliente:</strong> ${name}</p>
+          <p><strong class="text-brand-gold">Calle:</strong> ${street}</p>
           <p><strong class="text-brand-gold">Dirección:</strong> ${address}</p>
           <p><strong class="text-brand-gold">Teléfono:</strong> ${phone}</p>
           <p><strong class="text-brand-gold">Pago:</strong> ${payment}</p>
@@ -1164,15 +1325,66 @@
       `;
 
       document.getElementById('confirm-summary').innerHTML = summaryHTML;
+
+      // Guardar el pedido en la ventana de pedidos de este navegador.
+      const order = {
+        id: String(Date.now()).slice(-7),
+        date: new Date().toLocaleString('es-ES'),
+        name, street, address, phone, notes, payment,
+        items: cart.map(item => ({ name: item.name, icon: item.icon || '🍔', details: item.details || '', qty: item.qty, unitPrice: item.unitPrice })),
+        total: formatPrice(total),
+        status: 'Pendiente de enviar WhatsApp'
+      };
+      const savedOrders = getSavedOrders();
+      savedOrders.push(order);
+      try { localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(savedOrders)); }
+      catch (err) { console.warn('No se pudo guardar el historial local:', err); }
+      renderOrders();
+
+      const orderLines = cart.map((item, index) =>
+        `${index + 1}. ${item.qty} x ${item.name}\n   Detalles: ${item.details || 'Sin detalles adicionales'}\n   Precio: ${formatPrice(item.unitPrice * item.qty)}`
+      ).join('\n\n');
+      const whatsappMessage = [
+        '🍔 NUEVO PEDIDO - BH FAST FOOD',
+        `🧾 Pedido: ${order.id}`,
+        '',
+        `👤 Cliente: ${name}`,
+        `📍 Calle: ${street}`,
+        `🏠 Dirección: ${address}`,
+        `📞 Teléfono: ${phone}`,
+        `📝 Nota para el repartidor: ${notes || 'Sin notas'}`,
+        `💳 Método de pago: ${payment}`,
+        '', '🛒 PEDIDO:', orderLines, '',
+        `Subtotal: ${formatPrice(subtotal)}`,
+        `Envío: ${formatPrice(DELIVERY_FEE)}`,
+        `💶 TOTAL: ${formatPrice(total)}`
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/34624200849?text=${encodeURIComponent(whatsappMessage)}`;
+      const sendLink = document.getElementById('send-whatsapp-link');
+      sendLink.href = whatsappUrl;
+      if (whatsappTab) {
+        whatsappTab.location.href = whatsappUrl;
+      } else {
+        // El enlace visible del modal seguirá disponible si el navegador bloquea la pestaña.
+        sendLink.focus();
+      }
+
       closeCart();
 
+      // Llevar al cliente directamente a la ventana de pedidos tras confirmar.
       const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
 
       cart = [];
       updateCartUI();
       this.reset();
+
+      const ordersSection = document.getElementById('pedidos');
+      if (ordersSection) {
+        window.location.hash = 'pedidos';
+        ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     document.getElementById('close-confirm-btn').addEventListener('click', () => {
@@ -1186,6 +1398,5 @@
     renderBebidas();
     renderSalsas();
     updateCartUI();
+    renderOrders();
   </script>
-</body>
-</html>
