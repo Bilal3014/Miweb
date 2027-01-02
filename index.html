@@ -1187,9 +1187,7 @@
     renderSalsas();
     updateCartUI();
   </script>
-</body>
-</html>
-<script>
+  <script>
   (function () {
     const WHATSAPP_NUM = "34624200849";
 
@@ -1197,18 +1195,24 @@
       return (txt || "").replace(/\s+/g, " ").trim();
     }
 
-    function obtenerDetalleCarrito() {
-      const cont = document.querySelector(
-        "#cart-items, .cart-items, #cart-list, .cart-list, #carrito-items, .carrito-items, [data-cart-items]"
-      );
-      if (cont && limpiar(cont.innerText)) {
-        return cont.innerText
-          .split("\n")
-          .map((l) => limpiar(l))
-          .filter(Boolean)
-          .join("\n• ");
+    function buscarContenedorCarrito(btn) {
+      const panel = btn.closest("aside, dialog, [role='dialog'], .modal, .drawer, .cart-panel, form, section, div");
+      if (panel) {
+        const lista = panel.querySelector("ul, ol, [id*='cart' i], [class*='cart' i], [id*='item' i], [class*='item' i]");
+        if (lista && limpiar(lista.innerText).length > 5) return lista;
       }
 
+      const candidatos = Array.from(document.querySelectorAll("aside, section, div, ul, ol"));
+      return candidatos.find((el) => {
+        if (el.offsetParent === null) return false;
+        const t = (el.innerText || "").toLowerCase();
+        const len = t.length;
+        return len > 15 && len < 1800 && (t.includes("€") || t.includes("subtotal")) &&
+               (t.includes("hamburguesa") || t.includes("pizza") || t.includes("muslit") || t.includes("hot dog") || t.includes("carrito") || t.includes("total"));
+      });
+    }
+
+    function obtenerDetalleCarrito(btn) {
       if (typeof carro !== "undefined" && Array.isArray(carro) && carro.length > 0) {
         return carro
           .map((item) => {
@@ -1217,96 +1221,33 @@
             const precio = item.price ?? item.precio;
             const extras = item.details || item.ingredientes || item.extras || item.notes;
             let linea = `${cant}x ${nombre}${precio !== undefined ? ` (${Number(precio).toFixed(2)} €)` : ""}`;
-            if (extras) {
-              linea += ` [${Array.isArray(extras) ? extras.join(", ") : extras}]`;
-            }
+            if (extras) linea += ` [${Array.isArray(extras) ? extras.join(", ") : extras}]`;
             return linea;
           })
           .join("\n• ");
       }
 
+      const cont = buscarContenedorCarrito(btn);
+      if (cont) {
+        const lineas = cont.innerText
+          .split("\n")
+          .map((l) => limpiar(l))
+          .filter((l) => l && !/^confirmar/i.test(l) && !/^cerrar/i.test(l));
+        if (lineas.length) return lineas.join("\n• ");
+      }
+
       return "";
     }
 
-    function obtenerCampo(selectores) {
-      for (const sel of selectores) {
-        const el = document.querySelector(sel);
-        if (!el) continue;
-        if (el.type === "radio" || el.type === "checkbox") {
-          const checked = document.querySelector(sel + ":checked");
-          if (checked && limpiar(checked.value)) return limpiar(checked.value);
-        } else if (limpiar(el.value)) {
-          return limpiar(el.value);
+    function obtenerDireccion() {
+      const inputs = Array.from(document.querySelectorAll("input, textarea"));
+      for (const inp of inputs) {
+        const pista = `${inp.id} ${inp.name} ${inp.placeholder} ${inp.getAttribute("aria-label") || ""}`.toLowerCase();
+        if ((pista.includes("dir") || pista.includes("calle") || pista.includes("domicilio") || pista.includes("numero") || pista.includes("número")) && limpiar(inp.value)) {
+          return limpiar(inp.value);
         }
       }
-      return "";
-    }
-
-    function obtenerDireccionPorEtiqueta() {
-      const labels = Array.from(document.querySelectorAll("label"));
-      for (const lbl of labels) {
-        const t = (lbl.innerText || "").toLowerCase();
-        if (t.includes("direcc") || t.includes("calle") || t.includes("domicilio")) {
-          const input =
-            (lbl.htmlFor && document.getElementById(lbl.htmlFor)) ||
-            lbl.querySelector("input, textarea");
-          if (input && limpiar(input.value)) return limpiar(input.value);
-        }
-      }
-      return "";
-    }
-
-    function construirMensaje() {
-      const detalle = obtenerDetalleCarrito();
-      const totalEl = document.querySelector(
-        "#cart-total, .cart-total, #total, .total, [data-cart-total]"
-      );
-      const total = totalEl ? limpiar(totalEl.innerText) : "";
-
-      const nombre = obtenerCampo([
-        "#nombre",
-        "#customer-name",
-        'input[name*="nombre" i]',
-        'input[placeholder*="nombre" i]'
-      ]);
-
-      const telefono = obtenerCampo([
-        "#telefono",
-        "#phone",
-        'input[type="tel"]',
-        'input[name*="tel" i]',
-        'input[placeholder*="tel" i]'
-      ]);
-
-      const direccion =
-        obtenerCampo([
-          "#direccion",
-          "#address",
-          'input[name*="dir" i]',
-          'input[name*="calle" i]',
-          'textarea[name*="dir" i]',
-          'input[placeholder*="direcc" i]',
-          'input[placeholder*="calle" i]'
-        ]) || obtenerDireccionPorEtiqueta();
-
-      const pago = obtenerCampo([
-        "#pago",
-        'select[name*="pago" i]',
-        'input[name*="pago" i]',
-        'input[name="metodo-pago"]'
-      ]);
-
-      let msg = "🍔 *NUEVO PEDIDO - BH FAST FOOD*\n\n";
-      msg += "*Detalle del pedido:*\n";
-      msg += detalle ? `• ${detalle}\n` : "• (No se pudo leer el carrito)\n";
-
-      if (total) msg += `\n*Total:* ${total}`;
-      msg += `\n*Dirección:* ${direccion || "No indicada"}`;
-      if (nombre) msg += `\n*Nombre:* ${nombre}`;
-      if (telefono) msg += `\n*Teléfono:* ${telefono}`;
-      if (pago) msg += `\n*Pago:* ${pago}`;
-
-      return msg.slice(0, 3500);
+      return "No indicada";
     }
 
     document.addEventListener(
@@ -1317,11 +1258,23 @@
         const texto = (btn.innerText || btn.value || "").toLowerCase();
         if (!texto.includes("confirmar")) return;
 
-        const mensaje = construirMensaje();
-        const url = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(mensaje);
+        const detalle = obtenerDetalleCarrito(btn);
+        const direccion = obtenerDireccion();
+        const totalEl = document.querySelector("#cart-total, .cart-total, #total, .total, [id*='total' i], [class*='total' i]");
+        const total = totalEl ? limpiar(totalEl.innerText) : "";
+
+        let msg = "🍔 *NUEVO PEDIDO - BH FAST FOOD*\n\n";
+        msg += "*Detalle del pedido:*\n";
+        msg += detalle ? `• ${detalle}\n` : "• (No se pudo leer el carrito)\n";
+        if (total) msg += `\n*Total:* ${total}`;
+        msg += `\n*Dirección:* ${direccion}`;
+
+        const url = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msg.slice(0, 3500));
         window.open(url, "_blank", "noopener");
       },
       true
     );
   })();
 </script>
+</body>
+</html>
