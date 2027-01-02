@@ -1195,55 +1195,73 @@
       return (txt || "").replace(/\s+/g, " ").trim();
     }
 
-    function buscarContenedorCarrito(btn) {
-      const panel = btn.closest("aside, dialog, [role='dialog'], .modal, .drawer, .cart-panel, form, section, div");
-      if (panel) {
-        const lista = panel.querySelector("ul, ol, [id*='cart' i], [class*='cart' i], [id*='item' i], [class*='item' i]");
-        if (lista && limpiar(lista.innerText).length > 5) return lista;
-      }
+    function formatearExtras(item) {
+      const partes = [];
+      const campos = [
+        ["patatas", "Patatas"],
+        ["bebida", "Bebida"],
+        ["salsa", "Salsa"],
+        ["salsas", "Salsas"],
+        ["extras", "Extras"],
+        ["ingredientes", "Ingredientes"],
+        ["sin", "Sin"],
+        ["con", "Con"],
+        ["nota", "Nota"],
+        ["notas", "Notas"],
+        ["details", "Detalle"]
+      ];
 
-      const candidatos = Array.from(document.querySelectorAll("aside, section, div, ul, ol"));
-      return candidatos.find((el) => {
-        if (el.offsetParent === null) return false;
-        const t = (el.innerText || "").toLowerCase();
-        const len = t.length;
-        return len > 15 && len < 1800 && (t.includes("€") || t.includes("subtotal")) &&
-               (t.includes("hamburguesa") || t.includes("pizza") || t.includes("muslit") || t.includes("hot dog") || t.includes("carrito") || t.includes("total"));
-      });
+      for (const [clave, etiqueta] of campos) {
+        const val = item[clave];
+        if (!val) continue;
+        const texto = Array.isArray(val) ? val.filter(Boolean).join(", ") : limpiar(String(val));
+        if (texto) partes.push(`${etiqueta}: ${texto}`);
+      }
+      return partes;
     }
 
-    function obtenerDetalleCarrito(btn) {
-      if (typeof carro !== "undefined" && Array.isArray(carro) && carro.length > 0) {
-        return carro
+    function leerArrayCarrito() {
+      const nombres = ["carro", "carrito", "cart", "cartItems", "pedido", "items"];
+      for (const nombre of nombres) {
+        const arr = window[nombre];
+        if (!Array.isArray(arr) || arr.length === 0) continue;
+
+        return arr
           .map((item) => {
-            const cant = item.qty || item.cantidad || 1;
-            const nombre = item.name || item.nombre || item.title || "Producto";
+            if (!item || typeof item !== "object") return "";
+            const cant = item.qty ?? item.cantidad ?? item.quantity ?? 1;
+            const prod = item.name ?? item.nombre ?? item.title ?? item.producto;
+            if (!prod) return "";
+
             const precio = item.price ?? item.precio;
-            const extras = item.details || item.ingredientes || item.extras || item.notes;
-            let linea = `${cant}x ${nombre}${precio !== undefined ? ` (${Number(precio).toFixed(2)} €)` : ""}`;
-            if (extras) linea += ` [${Array.isArray(extras) ? extras.join(", ") : extras}]`;
+            let linea = `${cant}x ${prod}`;
+            if (precio !== undefined && !Number.isNaN(Number(precio))) {
+              linea += ` (${Number(precio).toFixed(2)} €)`;
+            }
+
+            const extras = formatearExtras(item);
+            if (extras.length) {
+              linea += "\n    - " + extras.join(" | ");
+            }
             return linea;
           })
-          .join("\n• ");
+          .filter(Boolean);
       }
-
-      const cont = buscarContenedorCarrito(btn);
-      if (cont) {
-        const lineas = cont.innerText
-          .split("\n")
-          .map((l) => limpiar(l))
-          .filter((l) => l && !/^confirmar/i.test(l) && !/^cerrar/i.test(l));
-        if (lineas.length) return lineas.join("\n• ");
-      }
-
-      return "";
+      return [];
     }
 
     function obtenerDireccion() {
       const inputs = Array.from(document.querySelectorAll("input, textarea"));
       for (const inp of inputs) {
         const pista = `${inp.id} ${inp.name} ${inp.placeholder} ${inp.getAttribute("aria-label") || ""}`.toLowerCase();
-        if ((pista.includes("dir") || pista.includes("calle") || pista.includes("domicilio") || pista.includes("numero") || pista.includes("número")) && limpiar(inp.value)) {
+        if (
+          (pista.includes("dir") ||
+            pista.includes("calle") ||
+            pista.includes("domicilio") ||
+            pista.includes("numero") ||
+            pista.includes("número")) &&
+          limpiar(inp.value)
+        ) {
           return limpiar(inp.value);
         }
       }
@@ -1258,15 +1276,16 @@
         const texto = (btn.innerText || btn.value || "").toLowerCase();
         if (!texto.includes("confirmar")) return;
 
-        const detalle = obtenerDetalleCarrito(btn);
+        const items = leerArrayCarrito();
         const direccion = obtenerDireccion();
-        const totalEl = document.querySelector("#cart-total, .cart-total, #total, .total, [id*='total' i], [class*='total' i]");
-        const total = totalEl ? limpiar(totalEl.innerText) : "";
 
         let msg = "🍔 *NUEVO PEDIDO - BH FAST FOOD*\n\n";
         msg += "*Detalle del pedido:*\n";
-        msg += detalle ? `• ${detalle}\n` : "• (No se pudo leer el carrito)\n";
-        if (total) msg += `\n*Total:* ${total}`;
+        if (items.length) {
+          msg += "• " + items.join("\n• ") + "\n";
+        } else {
+          msg += "• (No se pudo leer el carrito)\n";
+        }
         msg += `\n*Dirección:* ${direccion}`;
 
         const url = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msg.slice(0, 3500));
